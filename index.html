@@ -586,7 +586,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      overflow-y: auto;
+      overflow: visible;
     }
 
     .flashcard-back {
@@ -614,10 +614,30 @@
       border: 1px solid var(--success-border);
       padding: 14px 18px;
       border-radius: 12px;
-      display: inline-block;
+      display: block;
       max-width: 100%;
       text-align: left;
     }
+
+    .flashcard-answer-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 7px 9px;
+      border-radius: 8px;
+      color: var(--text);
+      font-size: 0.96rem;
+      font-weight: 500;
+      line-height: 1.45;
+    }
+
+    .flashcard-answer-option + .flashcard-answer-option { margin-top: 3px; }
+    .flashcard-answer-option.is-correct {
+      color: var(--success);
+      background: var(--surface);
+      font-weight: 700;
+    }
+    .flashcard-answer-option strong { flex: 0 0 1.5em; }
 
     .flashcard-hint-list {
       text-align: left;
@@ -628,6 +648,24 @@
       background: var(--surface-2);
       padding: 10px 14px;
       border-radius: 10px;
+    }
+
+    @media (max-width: 600px) {
+      .container { padding: 14px 10px 36px; }
+      #view-flashcards .toolbar { padding: 11px; gap: 9px; }
+      #view-flashcards .toolbar-group { width: 100%; justify-content: space-between; gap: 8px; }
+      #view-flashcards .toolbar-group label { flex: 1 1 100%; }
+      #view-flashcards .toolbar-group .btn { flex: 1; min-height: 42px; }
+      .flashcard { min-height: 390px; }
+      .flashcard-face { padding: 16px 13px; border-radius: 14px; }
+      .flashcard-body { margin: 8px 0; padding: 8px 0; }
+      .flashcard-question { font-size: 1.08rem; line-height: 1.4; }
+      .flashcard-answer { padding: 10px; }
+      .flashcard-hint-list { padding: 10px; font-size: 0.86rem; }
+      #view-flashcards > .card { padding: 14px; }
+      #view-flashcards > .card > div:last-child { width: 100%; }
+      #view-flashcards > .card > div:last-child .btn { flex: 1 1 100%; min-height: 44px; }
+      #view-flashcards .kbd-hint { line-height: 1.6; }
     }
 
     /* Exam Grid */
@@ -678,60 +716,6 @@
       background: var(--warn-soft);
       color: var(--warn);
       border-color: var(--warn-border);
-    }
-
-    /* Match Game */
-    .match-board {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-    }
-
-    @media (max-width: 720px) {
-      .match-board {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .match-col {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .match-tile {
-      text-align: left;
-      padding: 13px 14px;
-      border-radius: 11px;
-      border: 2px solid var(--border);
-      background: var(--surface-2);
-      cursor: pointer;
-      font-weight: 600;
-      font-size: 0.9rem;
-      transition: all 0.14s ease;
-      min-height: 58px;
-    }
-
-    .match-tile:hover:not(:disabled) {
-      border-color: var(--primary);
-    }
-
-    .match-tile.selected {
-      border-color: var(--accent);
-      background: rgba(37, 99, 235, 0.12);
-    }
-
-    .match-tile.matched {
-      border-color: var(--success);
-      background: var(--success-soft);
-      color: var(--success);
-      opacity: 0.65;
-      cursor: default;
-    }
-
-    .match-tile.flash-err {
-      border-color: var(--danger);
-      background: var(--danger-soft);
     }
 
     /* Browse Table / List */
@@ -824,9 +808,88 @@
     }
 
     @media print {
-      .topbar, .toolbar, .stats-grid, .no-print { display: none !important; }
-      body { background: #fff; color: #000; }
-      .browse-item { break-inside: avoid; box-shadow: none; }
+      @page { size: A4 portrait; margin: 10mm; }
+      html, body { background: #fff !important; color: #000 !important; font-size: 9pt; }
+      .topbar, .toolbar, .stats-grid, .no-print, #view-quiz, #view-flashcards, #view-exam,
+      #view-global-placeholder { display: none !important; }
+      .container { max-width: none; margin: 0; padding: 0; }
+      #view-browse, #view-browse.hidden { display: block !important; }
+      #browseCountInfo { display: none !important; }
+      .browse-list { display: block; }
+      .browse-item {
+        display: block;
+        break-inside: auto;
+        page-break-inside: auto;
+        border: 0;
+        border-bottom: 1px solid #bbb;
+        border-radius: 0;
+        padding: 5px 0;
+        margin: 0;
+        box-shadow: none;
+        background: #fff !important;
+        color: #000 !important;
+      }
+      .browse-item .q-meta { margin-bottom: 2px !important; gap: 3px; }
+      .browse-item .q-badges { gap: 3px; }
+      .browse-item .badge { padding: 0; border: 0; font-size: 7pt; color: #333 !important; background: transparent !important; }
+      .browse-item .btn { display: none !important; }
+      .browse-opts { grid-template-columns: 1fr 1fr; gap: 1px 8px; margin-top: 3px; }
+      .browse-opt, .browse-opt.is-correct, .answers-hidden .browse-opt.is-correct {
+        padding: 1px 0;
+        border: 0;
+        border-radius: 0;
+        font-size: 8pt;
+        background: transparent !important;
+        color: #000 !important;
+      }
+      .browse-opt.is-correct { font-weight: 700; }
+      .note-box { margin-top: 3px; padding: 3px 5px; font-size: 7.5pt; }
+      .answers-hidden .open-reveal { filter: none; }
+    }
+
+    @media (max-width: 720px) {
+      .topbar-inner { padding: 10px 12px; gap: 9px; }
+      .brand { flex: 1 1 auto; min-width: 0; }
+      .brand h1 { font-size: 0.98rem; }
+      .brand p { font-size: 0.72rem; }
+      .nav-tabs { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+      .nav-tab { padding: 9px 7px; font-size: 0.82rem; }
+      .topbar-actions { margin-left: auto; }
+      .container { padding: 14px 10px 36px; }
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .stat-card { padding: 10px; }
+      .stat-value { font-size: 1.2rem; }
+      .toolbar { padding: 11px; gap: 9px; }
+      .toolbar-group { width: 100%; gap: 8px; }
+      .toolbar-group select, .toolbar-group .input-text { flex: 1 1 100%; width: 100%; min-width: 0 !important; }
+      .card { padding: 15px; }
+      .q-title { font-size: 1.05rem; }
+      .option-btn { padding: 11px; gap: 9px; min-height: 46px; }
+      .q-footer { margin-top: 14px; padding-top: 12px; }
+      .q-footer .btn { flex: 1 1 100%; min-height: 44px; }
+      .exam-layout { grid-template-columns: minmax(0, 1fr); }
+      #view-exam .card { min-width: 0; }
+      #view-exam .exam-q-grid { grid-template-columns: repeat(auto-fill, minmax(34px, 1fr)); }
+      .browse-item { padding: 13px; }
+      .browse-opts { gap: 5px; }
+      .browse-opt { padding: 7px 8px; overflow-wrap: anywhere; }
+      #view-browse .toolbar-group { flex-wrap: wrap; }
+      #view-browse .toolbar-group .btn { min-height: 42px; }
+      #view-flashcards .toolbar { padding: 11px; gap: 9px; }
+      #view-flashcards .toolbar-group { justify-content: space-between; }
+      #view-flashcards .toolbar-group label { flex: 1 1 100%; }
+      #view-flashcards .toolbar-group .btn { flex: 1; min-height: 42px; }
+      .flashcard { min-height: 390px; }
+      .flashcard-face { padding: 16px 13px; border-radius: 14px; }
+      .flashcard-body { margin: 8px 0; padding: 8px 0; }
+      .flashcard-question { font-size: 1.08rem; line-height: 1.4; }
+      .flashcard-answer { padding: 10px; }
+      .flashcard-hint-list { padding: 10px; font-size: 0.86rem; }
+      #view-flashcards > .card { padding: 14px; }
+      #view-flashcards > .card > div:last-child { width: 100%; }
+      #view-flashcards > .card > div:last-child .btn { flex: 1 1 100%; min-height: 44px; }
+      #view-flashcards .kbd-hint { line-height: 1.6; }
+      button, select, input { max-width: 100%; }
     }
   </style>
 </head>
@@ -845,7 +908,6 @@
         <button class="nav-tab active" data-mode="quiz">Kvíz</button>
         <button class="nav-tab" data-mode="flashcards">Flashcards</button>
         <button class="nav-tab" data-mode="exam">Test nanečisto</button>
-        <button class="nav-tab" data-mode="match">Přiřazovačka</button>
         <button class="nav-tab" data-mode="browse">Přehled (233)</button>
       </nav>
 
@@ -1015,26 +1077,7 @@
       <div id="examResults" class="hidden"></div>
     </section>
 
-    <!-- MODE 4: MATCHING GAME -->
-    <section id="view-match" class="view-panel hidden">
-      <div class="card">
-        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:16px;">
-          <div>
-            <h2 style="margin:0; font-size:1.2rem;">Přiřazovačka pojmů a otázek</h2>
-            <p style="margin:4px 0 0; color:var(--text-muted); font-size:0.9rem;">
-              Klikni na otázku vlevo a najdi její správnou odpověď vpravo (6 dvojic v kole).
-            </p>
-          </div>
-          <div style="display:flex; align-items:center; gap:10px;">
-            <span class="badge badge-primary" id="matchStats">Čas: 0.0 s · Chyby: 0</span>
-            <button class="btn btn-primary btn-sm" id="btnNewMatch">Nové kolo</button>
-          </div>
-        </div>
-        <div class="match-board" id="matchBoard"></div>
-      </div>
-    </section>
-
-    <!-- MODE 5: BROWSE ALL 233 -->
+    <!-- MODE 4: BROWSE ALL 233 -->
     <section id="view-browse" class="view-panel hidden">
       <div class="toolbar">
         <div class="toolbar-group" style="flex:1;">
@@ -2178,7 +2221,6 @@
 
       if (mode === "quiz") startQuizQuestion();
       if (mode === "flashcards") renderFlashcard();
-      if (mode === "match") initMatchGame();
       if (mode === "browse") renderBrowse();
     }
 
@@ -2397,6 +2439,18 @@
 
     // ==================== MODE 2: FLASHCARDS ====================
     const flashcardEl = document.getElementById("flashcardEl");
+    function fitFlashcardHeight() {
+      const front = document.getElementById("fcFront");
+      const back = document.getElementById("fcBack");
+      flashcardEl.style.height = "auto";
+      requestAnimationFrame(() => {
+        const contentHeight = Math.max(front.scrollHeight, back.scrollHeight, 310);
+        flashcardEl.style.height = `${contentHeight}px`;
+      });
+    }
+    window.addEventListener("resize", () => {
+      if (currentMode === "flashcards") fitFlashcardHeight();
+    });
     flashcardEl.addEventListener("click", (e) => {
       if (e.target.closest("button")) return;
       fcFlipped = !fcFlipped;
@@ -2455,13 +2509,13 @@
 
       const ansLines = getQType(q) === "open"
         ? `<div>${esc(q.answer)}</div>`
-        : q.correct.map(i => `<div><strong>${LETTERS[i]}.</strong> ${esc(q.options[i])}</div>`).join("");
+        : q.options.map((option, i) => `<div class="flashcard-answer-option ${q.correct.includes(i) ? "is-correct" : ""}"><strong>${LETTERS[i]}.</strong><span>${esc(option)}</span></div>`).join("");
 
       back.innerHTML = `
         <div class="q-meta">
           <div class="q-badges">
             <span class="badge badge-primary">#${q.id}</span>
-            <span class="badge badge-ok">Správná odpověď</span>
+          <span class="badge badge-ok">Možnosti · správná je zvýrazněná</span>
           </div>
           <span></span>
         </div>
@@ -2472,6 +2526,10 @@
         </div>
         <div style="text-align:center; font-size:0.82rem; color:var(--text-muted);">Ohodnoť svou znalost tlačítky níže (1 / 2 / 3)</div>
       `;
+
+      // The layered faces cannot set the parent's height through normal flow.
+      // Measure both sides so long questions and all choices fit without clipping.
+      fitFlashcardHeight();
 
       const bmBtn = document.getElementById("btnFcBookmark");
       if (bmBtn) bmBtn.onclick = (e) => {
@@ -2784,121 +2842,7 @@
       examSession = null;
     }
 
-    // ==================== MODE 4: MATCHING GAME ====================
-    let matchTimer = null;
-    let matchState = null;
-
-    document.getElementById("btnNewMatch").addEventListener("click", initMatchGame);
-
-    function initMatchGame() {
-      clearInterval(matchTimer);
-      // Pick 6 distinct questions with concise unique answers (not "Všechny odpovědi jsou správné" / "Pravda" / "Nepravda")
-      const eligible = QUESTIONS.filter(q => {
-        if (getQType(q) === "multi") return false;
-        const ans = getQType(q) === "open" ? q.answer : q.options[q.correct[0]];
-        const low = ans.toLowerCase();
-        if (low.includes("všechny") || low.includes("všechna") || low.includes("žádná") || low.includes("žádné")) return false;
-        if (low === "pravda" || low === "nepravda") return false;
-        return ans.length <= 85;
-      });
-
-      const chosen = [];
-      const usedAnswers = new Set();
-      for (const q of shuffleArray(eligible)) {
-        const ans = getQType(q) === "open" ? q.answer : q.options[q.correct[0]];
-        const key = normalizeText(ans);
-        if (usedAnswers.has(key)) continue;
-        usedAnswers.add(key);
-        chosen.push({ id: q.id, q: q.q, a: ans });
-        if (chosen.length === 6) break;
-      }
-
-      matchState = {
-        pairs: chosen,
-        left: shuffleArray(chosen),
-        right: shuffleArray(chosen),
-        selectedLeft: null,
-        selectedRight: null,
-        matchedIds: new Set(),
-        errors: 0,
-        startTime: Date.now()
-      };
-
-      matchTimer = setInterval(updateMatchStats, 100);
-      renderMatchBoard();
-    }
-
-    function updateMatchStats() {
-      if (!matchState) return;
-      const elapsed = ((Date.now() - matchState.startTime) / 1000).toFixed(1);
-      document.getElementById("matchStats").textContent = `Čas: ${elapsed} s · Chyby: ${matchState.errors}`;
-    }
-
-    function renderMatchBoard() {
-      const board = document.getElementById("matchBoard");
-      if (matchState.matchedIds.size === matchState.pairs.length) {
-        clearInterval(matchTimer);
-        const total = ((Date.now() - matchState.startTime) / 1000).toFixed(1);
-        board.innerHTML = `
-          <div style="grid-column:1/-1; text-align:center; padding:30px 10px;">
-            <h2 style="margin:0 0 8px; color:var(--success);">🎉 Skvělá práce!</h2>
-            <p style="font-size:1.05rem;">Všech 6 dvojic spárováno za <strong>${total} s</strong> s počtem chyb: <strong>${matchState.errors}</strong>.</p>
-            <button class="btn btn-primary" onclick="initMatchGame()">Hrát další kolo</button>
-          </div>`;
-        return;
-      }
-
-      board.innerHTML = `
-        <div class="match-col">
-          <div class="stat-label">Otázky</div>
-          ${matchState.left.map(item => {
-            const matched = matchState.matchedIds.has(item.id);
-            const sel = matchState.selectedLeft === item.id;
-            return `<button class="match-tile ${matched ? "matched" : sel ? "selected" : ""}" data-side="left" data-id="${item.id}" ${matched ? "disabled" : ""}><strong>#${item.id}</strong> · ${esc(item.q)}</button>`;
-          }).join("")}
-        </div>
-        <div class="match-col">
-          <div class="stat-label">Odpovědi</div>
-          ${matchState.right.map(item => {
-            const matched = matchState.matchedIds.has(item.id);
-            const sel = matchState.selectedRight === item.id;
-            return `<button class="match-tile ${matched ? "matched" : sel ? "selected" : ""}" data-side="right" data-id="${item.id}" ${matched ? "disabled" : ""}>${esc(item.a)}</button>`;
-          }).join("")}
-        </div>
-      `;
-
-      board.querySelectorAll(".match-tile").forEach(btn => {
-        btn.onclick = () => {
-          const side = btn.dataset.side;
-          const id = Number(btn.dataset.id);
-          if (side === "left") matchState.selectedLeft = matchState.selectedLeft === id ? null : id;
-          else matchState.selectedRight = matchState.selectedRight === id ? null : id;
-
-          if (matchState.selectedLeft !== null && matchState.selectedRight !== null) {
-            if (matchState.selectedLeft === matchState.selectedRight) {
-              matchState.matchedIds.add(id);
-              matchState.selectedLeft = null;
-              matchState.selectedRight = null;
-              renderMatchBoard();
-            } else {
-              matchState.errors += 1;
-              const lBtn = board.querySelector(`[data-side="left"][data-id="${matchState.selectedLeft}"]`);
-              const rBtn = board.querySelector(`[data-side="right"][data-id="${matchState.selectedRight}"]`);
-              if (lBtn) lBtn.classList.add("flash-err");
-              if (rBtn) rBtn.classList.add("flash-err");
-              matchState.selectedLeft = null;
-              matchState.selectedRight = null;
-              setTimeout(renderMatchBoard, 320);
-              return;
-            }
-          } else {
-            renderMatchBoard();
-          }
-        };
-      });
-    }
-
-    // ==================== MODE 5: BROWSE ALL ====================
+    // ==================== MODE 4: BROWSE ALL ====================
     const elBrowseSearch = document.getElementById("browseSearch");
     const elHideAnswers = document.getElementById("chkHideAnswers");
     elBrowseSearch.addEventListener("input", renderBrowse);
