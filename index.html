@@ -75,8 +75,7 @@
 
     /* Layout */
     .topbar {
-      position: sticky;
-      top: 0;
+      position: relative;
       z-index: 40;
       background: var(--surface);
       border-bottom: 1px solid var(--border);
@@ -848,6 +847,7 @@
     }
 
     @media (max-width: 720px) {
+      .topbar { position: static; }
       .topbar-inner { padding: 10px 12px; gap: 9px; }
       .brand { flex: 1 1 auto; min-width: 0; }
       .brand h1 { font-size: 0.98rem; }
@@ -879,16 +879,24 @@
       #view-flashcards .toolbar-group { justify-content: space-between; }
       #view-flashcards .toolbar-group label { flex: 1 1 100%; }
       #view-flashcards .toolbar-group .btn { flex: 1; min-height: 42px; }
-      .flashcard { min-height: 390px; }
-      .flashcard-face { padding: 16px 13px; border-radius: 14px; }
-      .flashcard-body { margin: 8px 0; padding: 8px 0; }
+      .flashcard { min-height: 0; height: 36svh !important; max-height: 340px; }
+      .flashcard-face { padding: 12px; border-radius: 14px; overflow-y: auto; }
+      .flashcard-body { margin: auto 0; padding: 8px 0; }
       .flashcard-question { font-size: 1.08rem; line-height: 1.4; }
       .flashcard-answer { padding: 10px; }
       .flashcard-hint-list { padding: 10px; font-size: 0.86rem; }
       #view-flashcards > .card { padding: 14px; }
       #view-flashcards > .card > div:last-child { width: 100%; }
-      #view-flashcards > .card > div:last-child .btn { flex: 1 1 100%; min-height: 44px; }
+      #view-flashcards > .card > div:last-child { flex: 1 1 100%; }
+      #view-flashcards > .card > div:last-child .btn { flex: 1 1 0; min-height: 42px; padding: 8px 5px; font-size: .78rem; }
       #view-flashcards .kbd-hint { line-height: 1.6; }
+      body.flashcards-mode .stats-grid { display: none; }
+      body.flashcards-mode .container { padding-top: 8px; }
+      body.flashcards-mode #view-flashcards .toolbar { margin-bottom: 8px !important; }
+      body.flashcards-mode .flashcard-stage { margin: 6px 0 8px; }
+      body.flashcards-mode #view-flashcards > .card { padding: 9px; gap: 6px !important; }
+      body.flashcards-mode #view-flashcards > .card .kbd-hint { display: none; }
+      body.flashcards-mode #view-flashcards > .card > div:last-child { flex-wrap: nowrap; }
       button, select, input { max-width: 100%; }
     }
   </style>
@@ -2209,6 +2217,7 @@
     // ==================== MODE SWITCHING ====================
     function setMode(mode) {
       currentMode = mode;
+      document.body.classList.toggle("flashcards-mode", mode === "flashcards");
       document.querySelectorAll(".nav-tab").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.mode === mode);
       });
