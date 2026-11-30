@@ -904,9 +904,18 @@
       body.flashcards-mode .flashcard-answer-option { padding: 8px 6px; font-size: .92rem; }
       button, select, input { max-width: 100%; }
     }
+
+    .site-nav { background:var(--surface); border-bottom:1px solid var(--border); position:relative; z-index:45; }
+    .site-nav-inner { max-width:1180px; margin:0 auto; padding:8px 18px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    .site-nav-brand { color:var(--text); font-weight:800; text-decoration:none; white-space:nowrap; }
+    .site-nav-links { display:flex; align-items:center; gap:6px; }
+    .site-nav-links a { color:var(--text-muted); text-decoration:none; font-weight:650; font-size:.88rem; padding:8px 12px; border-radius:999px; }
+    .site-nav-links a:hover,.site-nav-links a[aria-current="page"] { color:var(--primary-soft-text); background:var(--primary-soft); }
+    @media(max-width:600px) { .site-nav-inner { padding:7px 10px; flex-wrap:wrap; } .site-nav-links { width:100%; } .site-nav-links a { flex:1; text-align:center; padding:8px 5px; font-size:.82rem; } }
   </style>
 </head>
 <body>
+  <nav class="site-nav" aria-label="Navigace webu"><div class="site-nav-inner"><a class="site-nav-brand" href="index.html">📚 Učební materiály</a><div class="site-nav-links"><a href="index.html">Domů</a><a href="ANA.html">Anatomie</a><a href="PPO.html" aria-current="page">První pomoc</a></div></div></nav>
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
